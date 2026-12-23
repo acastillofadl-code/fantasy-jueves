@@ -255,6 +255,13 @@ footer{margin-top:60px; padding:26px 0 46px; border-top:1px solid var(--line);
 .prob .bar{grid-column:1 / -1; height:5px; border-radius:99px; background:var(--felt-2); overflow:hidden}
 .prob .bar i{display:block; height:100%; background:var(--gold); border-radius:99px}
 .prob .det{grid-column:1 / -1; color:var(--musgo); font-size:13px; overflow-wrap:anywhere}
+.fase{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:6px}
+.po{border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:8px 0; background:var(--felt-2)}
+.po-eq{display:flex; justify-content:space-between; gap:12px; padding:2px 0}
+.po-eq span{overflow-wrap:anywhere}
+.po-eq b{font-family:var(--mono)}
+.po-eq.win span{font-weight:800; color:var(--gold)}
+.po-eq.pend b{color:var(--musgo)}
 </style>
 </head>
 <body>
@@ -370,7 +377,7 @@ const DEMO_PARAMS = [
     "Vigente": "",
     "Propuesta": "",
     "Tipo": "texto",
-    "Nota": "Se define en el draft. Propuesta hasta ahora: playera personalizada + comida para toda la liga, a mas tardar un mes despues del Super Bowl"
+    "Nota": "Aprobado por votación: el último lugar de la temporada (Ayahuascas boys, Lorenzo Bailón) es el anfitrión del Super Bowl para todos los miembros de la liga y sus familiares, y debe usar un tutu durante todo el evento. El tutu se paga con el saldo de las multas."
   },
   {
     "Bloque": "Multas de asistencia",
@@ -442,128 +449,129 @@ const DEMO_TABLA  = [
     "Pos": 1,
     "Equipo": "Niner Gang",
     "Manager": "Carlos Mateos Landeros",
-    "G": 10,
+    "G": 11,
     "P": 3,
     "E": 0,
-    "PF": 1718.94,
-    "PC": 1555.22
+    "PF": 1856.24,
+    "PC": 1671.0
   },
   {
     "Pos": 2,
-    "Equipo": "Broncos Polacos",
-    "Manager": "Por definir - Broncos Polacos",
+    "Equipo": "AGUS",
+    "Manager": "Agustín Farias",
     "G": 8,
-    "P": 5,
+    "P": 6,
     "E": 0,
-    "PF": 1716.64,
-    "PC": 1687.44
+    "PF": 2026.06,
+    "PC": 1803.72
   },
   {
     "Pos": 3,
-    "Equipo": "AGUS",
-    "Manager": "Agustín Farias",
-    "G": 7,
+    "Equipo": "Broncos Polacos",
+    "Manager": "Por definir - Broncos Polacos",
+    "G": 8,
     "P": 6,
     "E": 0,
-    "PF": 1867.68,
-    "PC": 1672.74
+    "PF": 1832.42,
+    "PC": 1824.74
   },
   {
     "Pos": 4,
-    "Equipo": "La mazaneta",
-    "Manager": "Por definir - La mazaneta",
+    "Equipo": "Mighty Eagles",
+    "Manager": "Por definir - Mighty Eagles",
     "G": 7,
-    "P": 6,
+    "P": 7,
     "E": 0,
-    "PF": 1628.74,
-    "PC": 1576.4
+    "PF": 1939.18,
+    "PC": 1829.3
   },
   {
     "Pos": 5,
-    "Equipo": "Monsters of the Midway",
-    "Manager": "Alejandro Castillo Fadl",
+    "Equipo": "Kekas 25",
+    "Manager": "Por definir - Kekas 25",
     "G": 7,
-    "P": 6,
+    "P": 7,
     "E": 0,
-    "PF": 1531.86,
-    "PC": 1596.04
+    "PF": 1930.3,
+    "PC": 1759.22
   },
   {
     "Pos": 6,
-    "Equipo": "Mighty Eagles",
-    "Manager": "Por definir - Mighty Eagles",
-    "G": 6,
+    "Equipo": "La mazaneta",
+    "Manager": "Por definir - La mazaneta",
+    "G": 7,
     "P": 7,
     "E": 0,
-    "PF": 1776.14,
-    "PC": 1734.86
+    "PF": 1726.0,
+    "PC": 1702.24
   },
   {
     "Pos": 7,
-    "Equipo": "Kekas 25",
-    "Manager": "Por definir - Kekas 25",
-    "G": 6,
+    "Equipo": "Monsters of the Midway",
+    "Manager": "Alejandro Castillo Fadl",
+    "G": 7,
     "P": 7,
     "E": 0,
-    "PF": 1774.76,
-    "PC": 1643.4
+    "PF": 1662.84,
+    "PC": 1754.42
   },
   {
     "Pos": 8,
     "Equipo": "Morett",
     "Manager": "Por definir - Morett",
     "G": 6,
-    "P": 7,
+    "P": 8,
     "E": 0,
-    "PF": 1457.42,
-    "PC": 1593.3
+    "PF": 1573.24,
+    "PC": 1748.84
   },
   {
     "Pos": 9,
-    "Equipo": "Ayahuascas boys",
-    "Manager": "Por definir - Ayahuascas boys",
-    "G": 4,
+    "Equipo": "Seba jueves",
+    "Manager": "Por definir - Seba jueves",
+    "G": 5,
     "P": 9,
     "E": 0,
-    "PF": 1652.12,
-    "PC": 1701.36
+    "PF": 1499.32,
+    "PC": 1834.28
   },
   {
     "Pos": 10,
-    "Equipo": "Seba jueves",
-    "Manager": "Por definir - Seba jueves",
+    "Equipo": "Ayahuascas boys",
+    "Manager": "Por definir - Ayahuascas boys",
     "G": 4,
-    "P": 9,
+    "P": 10,
     "E": 0,
-    "PF": 1373.48,
-    "PC": 1737.02
+    "PF": 1746.56,
+    "PC": 1864.4
   }
 ];
 // Proximos jueves: partido, fecha y hora. Se llena con el calendario de ESPN, se va actualizando semana a semana.
-const DEMO_PROXIMOS = [{"Semana": "1", "Fecha": "2026-09-10", "Local": "Ayahuascas boys", "Visita": "Monsters of the Midway", "PtsLocal": 107.66, "PtsVisita": 145.16}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "La mazaneta", "Visita": "AGUS", "PtsLocal": 127.26, "PtsVisita": 118.52}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "Niner Gang", "Visita": "Mighty Eagles", "PtsLocal": 182.9, "PtsVisita": 164.56}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "Morett", "Visita": "Broncos Polacos", "PtsLocal": 142.6, "PtsVisita": 101.16}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "Seba jueves", "Visita": "Kekas 25", "PtsLocal": 98.9, "PtsVisita": 98.56}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Monsters of the Midway", "Visita": "Morett", "PtsLocal": 100.02, "PtsVisita": 94.86}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Ayahuascas boys", "Visita": "La mazaneta", "PtsLocal": 74.18, "PtsVisita": 130.94}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "AGUS", "Visita": "Niner Gang", "PtsLocal": 145.06, "PtsVisita": 89.1}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Mighty Eagles", "Visita": "Seba jueves", "PtsLocal": 87.8, "PtsVisita": 127.56}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Broncos Polacos", "Visita": "Kekas 25", "PtsLocal": 164.98, "PtsVisita": 161.02}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Kekas 25", "Visita": "Monsters of the Midway", "PtsLocal": 164.96, "PtsVisita": 97.8}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "La mazaneta", "Visita": "Niner Gang", "PtsLocal": 133.86, "PtsVisita": 148.44}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Morett", "Visita": "Ayahuascas boys", "PtsLocal": 89.04, "PtsVisita": 109.78}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Seba jueves", "Visita": "AGUS", "PtsLocal": 84.64, "PtsVisita": 161.98}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Broncos Polacos", "Visita": "Mighty Eagles", "PtsLocal": 140.98, "PtsVisita": 127.04}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Monsters of the Midway", "Visita": "Mighty Eagles", "PtsLocal": 99.94, "PtsVisita": 111.18}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Morett", "Visita": "La mazaneta", "PtsLocal": 111.36, "PtsVisita": 108.8}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Niner Gang", "Visita": "Seba jueves", "PtsLocal": 143.28, "PtsVisita": 99.7}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Ayahuascas boys", "Visita": "Kekas 25", "PtsLocal": 166.72, "PtsVisita": 175.22}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "AGUS", "Visita": "Broncos Polacos", "PtsLocal": 133.88, "PtsVisita": 146.92}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Monsters of the Midway", "Visita": "AGUS", "PtsLocal": 119.18, "PtsVisita": 142.72}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "La mazaneta", "Visita": "Seba jueves", "PtsLocal": 175.76, "PtsVisita": 102.44}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Kekas 25", "Visita": "Morett", "PtsLocal": 121.68, "PtsVisita": 134.44}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Broncos Polacos", "Visita": "Niner Gang", "PtsLocal": 147.96, "PtsVisita": 134.84}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Mighty Eagles", "Visita": "Ayahuascas boys", "PtsLocal": 157.34, "PtsVisita": 171.0}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Niner Gang", "Visita": "Monsters of the Midway", "PtsLocal": 104.88, "PtsVisita": 109.7}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Kekas 25", "Visita": "La mazaneta", "PtsLocal": 132.9, "PtsVisita": 110.7}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Seba jueves", "Visita": "Broncos Polacos", "PtsLocal": 113.7, "PtsVisita": 96.46}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Morett", "Visita": "Mighty Eagles", "PtsLocal": 77.84, "PtsVisita": 116.14}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Ayahuascas boys", "Visita": "AGUS", "PtsLocal": 143.42, "PtsVisita": 132.48}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "Monsters of the Midway", "Visita": "Seba jueves", "PtsLocal": 139.42, "PtsVisita": 115.34}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "La mazaneta", "Visita": "Broncos Polacos", "PtsLocal": 92.92, "PtsVisita": 87.52}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "Mighty Eagles", "Visita": "Kekas 25", "PtsLocal": 147.26, "PtsVisita": 135.98}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "AGUS", "Visita": "Morett", "PtsLocal": 175.88, "PtsVisita": 123.22}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "Ayahuascas boys", "Visita": "Niner Gang", "PtsLocal": 107.3, "PtsVisita": 112.72}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Broncos Polacos", "Visita": "Monsters of the Midway", "PtsLocal": 147.1, "PtsVisita": 99.48}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Mighty Eagles", "Visita": "La mazaneta", "PtsLocal": 119.9, "PtsVisita": 137.58}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Kekas 25", "Visita": "AGUS", "PtsLocal": 121.16, "PtsVisita": 148.28}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Seba jueves", "Visita": "Ayahuascas boys", "PtsLocal": 106.76, "PtsVisita": 159.78}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Morett", "Visita": "Niner Gang", "PtsLocal": 136.26, "PtsVisita": 170.2}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "La mazaneta", "Visita": "Monsters of the Midway", "PtsLocal": 112.24, "PtsVisita": 108.06}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "AGUS", "Visita": "Mighty Eagles", "PtsLocal": 115.54, "PtsVisita": 152.28}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "Ayahuascas boys", "Visita": "Broncos Polacos", "PtsLocal": 147.64, "PtsVisita": 150.88}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "Niner Gang", "Visita": "Kekas 25", "PtsLocal": 139.38, "PtsVisita": 117.06}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "Morett", "Visita": "Seba jueves", "PtsLocal": 117.74, "PtsVisita": 91.36}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Monsters of the Midway", "Visita": "Ayahuascas boys", "PtsLocal": 122.28, "PtsVisita": 117.48}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "AGUS", "Visita": "La mazaneta", "PtsLocal": 204.36, "PtsVisita": 161.86}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Mighty Eagles", "Visita": "Niner Gang", "PtsLocal": 114.2, "PtsVisita": 146.78}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Broncos Polacos", "Visita": "Morett", "PtsLocal": 161.86, "PtsVisita": 80.6}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Kekas 25", "Visita": "Seba jueves", "PtsLocal": 155.84, "PtsVisita": 75.32}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Morett", "Visita": "Monsters of the Midway", "PtsLocal": 102.76, "PtsVisita": 117.76}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "La mazaneta", "Visita": "Ayahuascas boys", "PtsLocal": 123.86, "PtsVisita": 121.4}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Niner Gang", "Visita": "AGUS", "PtsLocal": 125.24, "PtsVisita": 94.7}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Seba jueves", "Visita": "Mighty Eagles", "PtsLocal": 144.9, "PtsVisita": 120.8}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Kekas 25", "Visita": "Broncos Polacos", "PtsLocal": 154.16, "PtsVisita": 113.4}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Monsters of the Midway", "Visita": "Kekas 25", "PtsLocal": 128.4, "PtsVisita": 115.34}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Niner Gang", "Visita": "La mazaneta", "PtsLocal": 134.42, "PtsVisita": 102.24}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Ayahuascas boys", "Visita": "Morett", "PtsLocal": 107.94, "PtsVisita": 133.8}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "AGUS", "Visita": "Seba jueves", "PtsLocal": 192.84, "PtsVisita": 130.24}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Mighty Eagles", "Visita": "Broncos Polacos", "PtsLocal": 198.12, "PtsVisita": 109.2}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Mighty Eagles", "Visita": "Monsters of the Midway", "PtsLocal": 159.52, "PtsVisita": 144.66}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "La mazaneta", "Visita": "Morett", "PtsLocal": 110.72, "PtsVisita": 112.9}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Seba jueves", "Visita": "Niner Gang", "PtsLocal": 82.62, "PtsVisita": 86.76}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Kekas 25", "Visita": "Ayahuascas boys", "PtsLocal": 120.88, "PtsVisita": 117.82}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Broncos Polacos", "Visita": "AGUS", "PtsLocal": 148.22, "PtsVisita": 101.44}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "AGUS", "Visita": "Monsters of the Midway", "PtsLocal": "", "PtsVisita": ""}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Seba jueves", "Visita": "La mazaneta", "PtsLocal": "", "PtsVisita": ""}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Morett", "Visita": "Kekas 25", "PtsLocal": "", "PtsVisita": ""}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Niner Gang", "Visita": "Broncos Polacos", "PtsLocal": "", "PtsVisita": ""}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Ayahuascas boys", "Visita": "Mighty Eagles", "PtsLocal": "", "PtsVisita": ""}];
+const DEMO_PROXIMOS = [{"Semana": "1", "Fecha": "2026-09-10", "Local": "Ayahuascas boys", "Visita": "Monsters of the Midway", "PtsLocal": 107.66, "PtsVisita": 145.16}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "La mazaneta", "Visita": "AGUS", "PtsLocal": 127.26, "PtsVisita": 118.52}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "Niner Gang", "Visita": "Mighty Eagles", "PtsLocal": 182.9, "PtsVisita": 164.56}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "Morett", "Visita": "Broncos Polacos", "PtsLocal": 142.6, "PtsVisita": 101.16}, {"Semana": "1", "Fecha": "2026-09-10", "Local": "Seba jueves", "Visita": "Kekas 25", "PtsLocal": 98.9, "PtsVisita": 98.56}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Monsters of the Midway", "Visita": "Morett", "PtsLocal": 100.02, "PtsVisita": 94.86}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Ayahuascas boys", "Visita": "La mazaneta", "PtsLocal": 74.18, "PtsVisita": 130.94}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "AGUS", "Visita": "Niner Gang", "PtsLocal": 145.06, "PtsVisita": 89.1}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Mighty Eagles", "Visita": "Seba jueves", "PtsLocal": 87.8, "PtsVisita": 127.56}, {"Semana": "2", "Fecha": "2026-09-17", "Local": "Broncos Polacos", "Visita": "Kekas 25", "PtsLocal": 164.98, "PtsVisita": 161.02}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Kekas 25", "Visita": "Monsters of the Midway", "PtsLocal": 164.96, "PtsVisita": 97.8}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "La mazaneta", "Visita": "Niner Gang", "PtsLocal": 133.86, "PtsVisita": 148.44}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Morett", "Visita": "Ayahuascas boys", "PtsLocal": 89.04, "PtsVisita": 109.78}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Seba jueves", "Visita": "AGUS", "PtsLocal": 84.64, "PtsVisita": 161.98}, {"Semana": "3", "Fecha": "2026-09-24", "Local": "Broncos Polacos", "Visita": "Mighty Eagles", "PtsLocal": 140.98, "PtsVisita": 127.04}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Monsters of the Midway", "Visita": "Mighty Eagles", "PtsLocal": 99.94, "PtsVisita": 111.18}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Morett", "Visita": "La mazaneta", "PtsLocal": 111.36, "PtsVisita": 108.8}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Niner Gang", "Visita": "Seba jueves", "PtsLocal": 143.28, "PtsVisita": 99.7}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "Ayahuascas boys", "Visita": "Kekas 25", "PtsLocal": 166.72, "PtsVisita": 175.22}, {"Semana": "4", "Fecha": "2026-10-01", "Local": "AGUS", "Visita": "Broncos Polacos", "PtsLocal": 133.88, "PtsVisita": 146.92}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Monsters of the Midway", "Visita": "AGUS", "PtsLocal": 119.18, "PtsVisita": 142.72}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "La mazaneta", "Visita": "Seba jueves", "PtsLocal": 175.76, "PtsVisita": 102.44}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Kekas 25", "Visita": "Morett", "PtsLocal": 121.68, "PtsVisita": 134.44}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Broncos Polacos", "Visita": "Niner Gang", "PtsLocal": 147.96, "PtsVisita": 134.84}, {"Semana": "5", "Fecha": "2026-10-08", "Local": "Mighty Eagles", "Visita": "Ayahuascas boys", "PtsLocal": 157.34, "PtsVisita": 171.0}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Niner Gang", "Visita": "Monsters of the Midway", "PtsLocal": 104.88, "PtsVisita": 109.7}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Kekas 25", "Visita": "La mazaneta", "PtsLocal": 132.9, "PtsVisita": 110.7}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Seba jueves", "Visita": "Broncos Polacos", "PtsLocal": 113.7, "PtsVisita": 96.46}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Morett", "Visita": "Mighty Eagles", "PtsLocal": 77.84, "PtsVisita": 116.14}, {"Semana": "6", "Fecha": "2026-10-15", "Local": "Ayahuascas boys", "Visita": "AGUS", "PtsLocal": 143.42, "PtsVisita": 132.48}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "Monsters of the Midway", "Visita": "Seba jueves", "PtsLocal": 139.42, "PtsVisita": 115.34}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "La mazaneta", "Visita": "Broncos Polacos", "PtsLocal": 92.92, "PtsVisita": 87.52}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "Mighty Eagles", "Visita": "Kekas 25", "PtsLocal": 147.26, "PtsVisita": 135.98}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "AGUS", "Visita": "Morett", "PtsLocal": 175.88, "PtsVisita": 123.22}, {"Semana": "7", "Fecha": "2026-10-22", "Local": "Ayahuascas boys", "Visita": "Niner Gang", "PtsLocal": 107.3, "PtsVisita": 112.72}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Broncos Polacos", "Visita": "Monsters of the Midway", "PtsLocal": 147.1, "PtsVisita": 99.48}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Mighty Eagles", "Visita": "La mazaneta", "PtsLocal": 119.9, "PtsVisita": 137.58}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Kekas 25", "Visita": "AGUS", "PtsLocal": 121.16, "PtsVisita": 148.28}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Seba jueves", "Visita": "Ayahuascas boys", "PtsLocal": 106.76, "PtsVisita": 159.78}, {"Semana": "8", "Fecha": "2026-10-29", "Local": "Morett", "Visita": "Niner Gang", "PtsLocal": 136.26, "PtsVisita": 170.2}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "La mazaneta", "Visita": "Monsters of the Midway", "PtsLocal": 112.24, "PtsVisita": 108.06}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "AGUS", "Visita": "Mighty Eagles", "PtsLocal": 115.54, "PtsVisita": 152.28}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "Ayahuascas boys", "Visita": "Broncos Polacos", "PtsLocal": 147.64, "PtsVisita": 150.88}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "Niner Gang", "Visita": "Kekas 25", "PtsLocal": 139.38, "PtsVisita": 117.06}, {"Semana": "9", "Fecha": "2026-11-05", "Local": "Morett", "Visita": "Seba jueves", "PtsLocal": 117.74, "PtsVisita": 91.36}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Monsters of the Midway", "Visita": "Ayahuascas boys", "PtsLocal": 122.28, "PtsVisita": 117.48}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "AGUS", "Visita": "La mazaneta", "PtsLocal": 204.36, "PtsVisita": 161.86}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Mighty Eagles", "Visita": "Niner Gang", "PtsLocal": 114.2, "PtsVisita": 146.78}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Broncos Polacos", "Visita": "Morett", "PtsLocal": 161.86, "PtsVisita": 80.6}, {"Semana": "10", "Fecha": "2026-11-12", "Local": "Kekas 25", "Visita": "Seba jueves", "PtsLocal": 155.84, "PtsVisita": 75.32}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Morett", "Visita": "Monsters of the Midway", "PtsLocal": 102.76, "PtsVisita": 117.76}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "La mazaneta", "Visita": "Ayahuascas boys", "PtsLocal": 123.86, "PtsVisita": 121.4}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Niner Gang", "Visita": "AGUS", "PtsLocal": 125.24, "PtsVisita": 94.7}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Seba jueves", "Visita": "Mighty Eagles", "PtsLocal": 144.9, "PtsVisita": 120.8}, {"Semana": "11", "Fecha": "2026-11-19", "Local": "Kekas 25", "Visita": "Broncos Polacos", "PtsLocal": 154.16, "PtsVisita": 113.4}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Monsters of the Midway", "Visita": "Kekas 25", "PtsLocal": 128.4, "PtsVisita": 115.34}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Niner Gang", "Visita": "La mazaneta", "PtsLocal": 134.42, "PtsVisita": 102.24}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Ayahuascas boys", "Visita": "Morett", "PtsLocal": 107.94, "PtsVisita": 133.8}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "AGUS", "Visita": "Seba jueves", "PtsLocal": 192.84, "PtsVisita": 130.24}, {"Semana": "12", "Fecha": "2026-11-26", "Local": "Mighty Eagles", "Visita": "Broncos Polacos", "PtsLocal": 198.12, "PtsVisita": 109.2}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Mighty Eagles", "Visita": "Monsters of the Midway", "PtsLocal": 159.52, "PtsVisita": 144.66}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "La mazaneta", "Visita": "Morett", "PtsLocal": 110.72, "PtsVisita": 112.9}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Seba jueves", "Visita": "Niner Gang", "PtsLocal": 82.62, "PtsVisita": 86.76}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Kekas 25", "Visita": "Ayahuascas boys", "PtsLocal": 120.88, "PtsVisita": 117.82}, {"Semana": "13", "Fecha": "2026-12-03", "Local": "Broncos Polacos", "Visita": "AGUS", "PtsLocal": 148.22, "PtsVisita": 101.44}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "AGUS", "Visita": "Monsters of the Midway", "PtsLocal": 158.38, "PtsVisita": 130.98}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Seba jueves", "Visita": "La mazaneta", "PtsLocal": 125.84, "PtsVisita": 97.26}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Morett", "Visita": "Kekas 25", "PtsLocal": 115.82, "PtsVisita": 155.54}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Niner Gang", "Visita": "Broncos Polacos", "PtsLocal": 137.3, "PtsVisita": 115.78}, {"Semana": "14", "Fecha": "2026-12-10", "Local": "Ayahuascas boys", "Visita": "Mighty Eagles", "PtsLocal": 94.44, "PtsVisita": 163.04}, {"Semana": "15", "Fecha": "2026-12-17", "Local": "Broncos Polacos", "Visita": "La mazaneta", "PtsLocal": 156.18, "PtsVisita": 136.84, "Fase": "Playoffs · Ronda 1"}, {"Semana": "15", "Fecha": "2026-12-17", "Local": "Mighty Eagles", "Visita": "Kekas 25", "PtsLocal": 133.9, "PtsVisita": 122.94, "Fase": "Playoffs · Ronda 1"}, {"Semana": "15", "Fecha": "2026-12-17", "Local": "Monsters of the Midway", "Visita": "Morett", "PtsLocal": 117.14, "PtsVisita": 105.96, "Fase": "Consolación"}, {"Semana": "15", "Fecha": "2026-12-17", "Local": "Seba jueves", "Visita": "Ayahuascas boys", "PtsLocal": 83.96, "PtsVisita": 146.16, "Fase": "Consolación"}, {"Semana": "16", "Fecha": "2026-12-24", "Local": "Niner Gang", "Visita": "Mighty Eagles", "PtsLocal": "", "PtsVisita": "", "Fase": "Playoffs · Semifinal"}, {"Semana": "16", "Fecha": "2026-12-24", "Local": "AGUS", "Visita": "Broncos Polacos", "PtsLocal": "", "PtsVisita": "", "Fase": "Playoffs · Semifinal"}, {"Semana": "16", "Fecha": "2026-12-24", "Local": "Kekas 25", "Visita": "La mazaneta", "PtsLocal": "", "PtsVisita": "", "Fase": "Consolación"}, {"Semana": "16", "Fecha": "2026-12-24", "Local": "Monsters of the Midway", "Visita": "Ayahuascas boys", "PtsLocal": "", "PtsVisita": "", "Fase": "Consolación"}, {"Semana": "16", "Fecha": "2026-12-24", "Local": "Morett", "Visita": "Seba jueves", "PtsLocal": "", "PtsVisita": "", "Fase": "Consolación"}];
 /* Relacion nombre <-> equipo (asi confirman asistencia en el chat, por nombre):
    Monsters of the Midway - Fadl · Morett - Morett · La mazaneta - Maza · AGUS - Agus
    Niner Gang - Mateos · Mighty Eagles - Pancho · Broncos Polacos - Checo
    Kekas 25 - Julian · Ayahuascas boys - Lencho · Seba jueves - Sebas
    En la pagina solo se muestran los equipos. Cada evento nuevo se agrega como un renglon aqui. */
 const DEMO_EVENTOS_ASISTENCIA = [
-  { "Evento": "Draft", "Equipos": ["Monsters of the Midway","La mazaneta","AGUS","Niner Gang","Mighty Eagles","Broncos Polacos","Kekas 25","Ayahuascas boys"] },
-  { "Evento": "Semana 1", "Equipos": ["Mighty Eagles","Broncos Polacos","Seba jueves","AGUS","Morett","Ayahuascas boys"] },
-  { "Evento": "Semana 2", "Equipos": ["La mazaneta","Monsters of the Midway","AGUS","Niner Gang","Seba jueves","Kekas 25"] },
-  { "Evento": "Semana 3", "Equipos": ["La mazaneta","Niner Gang","Seba jueves","Morett"] },
-  { "Evento": "Semana 4", "Equipos": ["Niner Gang","La mazaneta","Seba jueves","Monsters of the Midway","Kekas 25","Ayahuascas boys","Mighty Eagles"] },
-  { "Evento": "Semana 5", "Equipos": ["AGUS","Monsters of the Midway","Kekas 25"] },
-  { "Evento": "Semana 6", "Equipos": ["AGUS","Niner Gang","La mazaneta","Seba jueves","Kekas 25","Morett"] },
-  { "Evento": "Viaje del grupo", "Equipos": ["Niner Gang","La mazaneta","Kekas 25","Ayahuascas boys"] },
-  { "Evento": "Semana 8", "Equipos": ["Ayahuascas boys","Monsters of the Midway","Morett","AGUS","Seba jueves"] },
-  { "Evento": "Semana 9", "Equipos": ["Morett","Monsters of the Midway","Kekas 25","Mighty Eagles","Broncos Polacos"] },
-  { "Evento": "Semana 10", "Equipos": ["Monsters of the Midway","Ayahuascas boys"] },
-  { "Evento": "Semana 11", "Equipos": ["La mazaneta","AGUS","Ayahuascas boys"] },
-  { "Evento": "Thanksgiving · juego 1", "Equipos": ["Mighty Eagles","Broncos Polacos"] },
-  { "Evento": "Thanksgiving · juego 2", "Equipos": ["Mighty Eagles","Broncos Polacos"] },
-  { "Evento": "Thanksgiving · juego 3", "Equipos": ["Mighty Eagles","Broncos Polacos"] },
-  { "Evento": "Otro evento (por confirmar)", "Equipos": ["Niner Gang","Seba jueves","Morett"] },
-  { "Evento": "Otro evento 2 (por confirmar)", "Equipos": ["Morett"] }
+  {"Evento": "Draft", "Equipos": ["Monsters of the Midway", "La mazaneta", "AGUS", "Niner Gang", "Mighty Eagles", "Broncos Polacos", "Kekas 25", "Ayahuascas boys"]},
+  {"Evento": "Semana 1", "Equipos": ["Mighty Eagles", "Broncos Polacos", "Seba jueves", "AGUS", "Morett", "Ayahuascas boys"]},
+  {"Evento": "Semana 2", "Equipos": ["La mazaneta", "Monsters of the Midway", "AGUS", "Niner Gang", "Seba jueves", "Kekas 25"]},
+  {"Evento": "Semana 3", "Equipos": ["La mazaneta", "Niner Gang", "Seba jueves", "Morett"]},
+  {"Evento": "Semana 4", "Equipos": ["Niner Gang", "La mazaneta", "Seba jueves", "Monsters of the Midway", "Kekas 25", "Ayahuascas boys", "Mighty Eagles"]},
+  {"Evento": "Semana 5", "Equipos": ["AGUS", "Monsters of the Midway", "Kekas 25"]},
+  {"Evento": "Semana 6", "Equipos": ["AGUS", "Niner Gang", "La mazaneta", "Seba jueves", "Kekas 25", "Morett"]},
+  {"Evento": "Viaje del grupo", "Equipos": ["Niner Gang", "La mazaneta", "Kekas 25", "Ayahuascas boys"]},
+  {"Evento": "Semana 8", "Equipos": ["Ayahuascas boys", "Monsters of the Midway", "Morett", "AGUS", "Seba jueves"]},
+  {"Evento": "Semana 9", "Equipos": ["Morett", "Monsters of the Midway", "Kekas 25", "Mighty Eagles", "Broncos Polacos"]},
+  {"Evento": "Semana 10", "Equipos": ["Monsters of the Midway", "Ayahuascas boys"]},
+  {"Evento": "Semana 11", "Equipos": ["La mazaneta", "AGUS", "Ayahuascas boys"]},
+  {"Evento": "Thanksgiving · juego 1", "Equipos": ["Mighty Eagles", "Broncos Polacos"]},
+  {"Evento": "Thanksgiving · juego 2", "Equipos": ["Mighty Eagles", "Broncos Polacos"]},
+  {"Evento": "Thanksgiving · juego 3", "Equipos": ["Mighty Eagles", "Broncos Polacos"]},
+  {"Evento": "Otro evento (por confirmar)", "Equipos": ["Niner Gang", "Seba jueves", "Morett"]},
+  {"Evento": "Otro evento 2 (por confirmar)", "Equipos": ["Morett"]},
+  {"Evento": "Cierre de asistencias (todos cumplieron)", "Equipos": ["Broncos Polacos"]}
 ];
 const DEMO_DRAFT  = [
   { "Pos": 1,  "Equipo": "Mighty Eagles",           "Jugador": "Jahmyr Gibbs (RB, DET)" },
@@ -578,49 +586,53 @@ const DEMO_DRAFT  = [
   { "Pos": 10, "Equipo": "Morett",                   "Jugador": "De'Von Achane (RB, MIA)" }
 ];
 // Resultado de la ultima semana ya jugada: ganador, penultimo y ultimo. Se llena en cuanto termine una semana.
-const DEMO_RESULTADO_SEMANA = { "Semana": 13, "Ganador": "Mighty Eagles (159.52)", "Penultimo": "Niner Gang (86.76)", "Ultimo": "Seba jueves (82.62)" };
+const DEMO_RESULTADO_SEMANA = {"Semana": 14, "Ganador": "Mighty Eagles (163.04)", "Penultimo": "La mazaneta (97.26)", "Ultimo": "Ayahuascas boys (94.44)"};
 // Movimientos de dinero semanales (mayor puntaje / penultimo / ultimo de TODA la liga, no del partido).
 const DEMO_MOVIMIENTOS = [
-  { "Semana": 1, "Manager": "Carlos Mateos Landeros", "Concepto": "Mayor puntaje de la semana (Niner Gang)", "Monto": 400 },
-  { "Semana": 1, "Manager": "Por definir - Seba jueves", "Concepto": "Penultimo de la semana (Seba jueves)", "Monto": -150 },
-  { "Semana": 1, "Manager": "Por definir - Kekas 25", "Concepto": "Ultimo de la semana (Kekas 25)", "Monto": -250 },
-  { "Semana": 2, "Manager": "Por definir - Broncos Polacos", "Concepto": "Mayor puntaje de la semana (Broncos Polacos)", "Monto": 400 },
-  { "Semana": 2, "Manager": "Por definir - Mighty Eagles", "Concepto": "Penultimo de la semana (Mighty Eagles)", "Monto": -150 },
-  { "Semana": 2, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Ultimo de la semana (Ayahuascas boys)", "Monto": -250 },
-  { "Semana": 3, "Manager": "Por definir - Kekas 25", "Concepto": "Mayor puntaje de la semana (Kekas 25)", "Monto": 400 },
-  { "Semana": 3, "Manager": "Por definir - Morett", "Concepto": "Penultimo de la semana (Morett)", "Monto": -150 },
-  { "Semana": 3, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250 },
-  { "Semana": 4, "Manager": "Por definir - Kekas 25", "Concepto": "Mayor puntaje de la semana (Kekas 25)", "Monto": 400 },
-  { "Semana": 4, "Manager": "Alejandro Castillo Fadl", "Concepto": "Penultimo de la semana (Monsters of the Midway)", "Monto": -150 },
-  { "Semana": 4, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250 },
-  { "Semana":  5, "Manager":  "Por definir - La mazaneta", "Concepto":  "Mayor puntaje de la semana (La mazaneta)", "Monto":  400 },
-  { "Semana":  5, "Manager":  "Alejandro Castillo Fadl", "Concepto":  "Penultimo de la semana (Monsters of the Midway)", "Monto":  -150 },
-  { "Semana":  5, "Manager":  "Por definir - Seba jueves", "Concepto":  "Ultimo de la semana (Seba jueves)", "Monto":  -250 },
-  { "Semana": 5, "Manager": "Por definir - Broncos Polacos", "Concepto": "Multa por no llegar al evento (Broncos Polacos)", "Monto": -500 },
-  { "Semana": 6, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Mayor puntaje de la semana (Ayahuascas boys)", "Monto": 400 },
-  { "Semana": 6, "Manager": "Por definir - Broncos Polacos", "Concepto": "Penultimo de la semana (Broncos Polacos)", "Monto": -150 },
-  { "Semana": 6, "Manager": "Por definir - Morett", "Concepto": "Ultimo de la semana (Morett)", "Monto": -250 },
-  { "Semana": 7, "Manager": "Agustín Farias", "Concepto": "Mayor puntaje de la semana (AGUS)", "Monto": 400 },
-  { "Semana": 7, "Manager": "Por definir - La mazaneta", "Concepto": "Penultimo de la semana (La mazaneta)", "Monto": -150 },
-  { "Semana": 7, "Manager": "Por definir - Broncos Polacos", "Concepto": "Ultimo de la semana (Broncos Polacos)", "Monto": -250 },
-  { "Semana": 8, "Manager": "Carlos Mateos Landeros", "Concepto": "Mayor puntaje de la semana (Niner Gang)", "Monto": 400 },
-  { "Semana": 8, "Manager": "Por definir - Seba jueves", "Concepto": "Penultimo de la semana (Seba jueves)", "Monto": -150 },
-  { "Semana": 8, "Manager": "Alejandro Castillo Fadl", "Concepto": "Ultimo de la semana (Monsters of the Midway)", "Monto": -250 },
-  { "Semana": 9, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400 },
-  { "Semana": 9, "Manager": "Alejandro Castillo Fadl", "Concepto": "Penultimo de la semana (Monsters of the Midway)", "Monto": -150 },
-  { "Semana": 9, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250 },
-  { "Semana": 10, "Manager": "Agustín Farias", "Concepto": "Mayor puntaje de la semana (AGUS)", "Monto": 400 },
-  { "Semana": 10, "Manager": "Por definir - Morett", "Concepto": "Penultimo de la semana (Morett)", "Monto": -150 },
-  { "Semana": 10, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250 },
-  { "Semana": 11, "Manager": "Por definir - Kekas 25", "Concepto": "Mayor puntaje de la semana (Kekas 25)", "Monto": 400 },
-  { "Semana": 11, "Manager": "Por definir - Morett", "Concepto": "Penultimo de la semana (Morett)", "Monto": -150 },
-  { "Semana": 11, "Manager": "Agustín Farias", "Concepto": "Ultimo de la semana (AGUS)", "Monto": -250 },
-  { "Semana": 12, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400 },
-  { "Semana": 12, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Penultimo de la semana (Ayahuascas boys)", "Monto": -150 },
-  { "Semana": 12, "Manager": "Por definir - La mazaneta", "Concepto": "Ultimo de la semana (La mazaneta)", "Monto": -250 },
-  { "Semana": 13, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400 },
-  { "Semana": 13, "Manager": "Carlos Mateos Landeros", "Concepto": "Penultimo de la semana (Niner Gang)", "Monto": -150 },
-  { "Semana": 13, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250 }
+  {"Semana": 1, "Manager": "Carlos Mateos Landeros", "Concepto": "Mayor puntaje de la semana (Niner Gang)", "Monto": 400},
+  {"Semana": 1, "Manager": "Por definir - Seba jueves", "Concepto": "Penultimo de la semana (Seba jueves)", "Monto": -150},
+  {"Semana": 1, "Manager": "Por definir - Kekas 25", "Concepto": "Ultimo de la semana (Kekas 25)", "Monto": -250},
+  {"Semana": 2, "Manager": "Por definir - Broncos Polacos", "Concepto": "Mayor puntaje de la semana (Broncos Polacos)", "Monto": 400},
+  {"Semana": 2, "Manager": "Por definir - Mighty Eagles", "Concepto": "Penultimo de la semana (Mighty Eagles)", "Monto": -150},
+  {"Semana": 2, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Ultimo de la semana (Ayahuascas boys)", "Monto": -250},
+  {"Semana": 3, "Manager": "Por definir - Kekas 25", "Concepto": "Mayor puntaje de la semana (Kekas 25)", "Monto": 400},
+  {"Semana": 3, "Manager": "Por definir - Morett", "Concepto": "Penultimo de la semana (Morett)", "Monto": -150},
+  {"Semana": 3, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250},
+  {"Semana": 4, "Manager": "Por definir - Kekas 25", "Concepto": "Mayor puntaje de la semana (Kekas 25)", "Monto": 400},
+  {"Semana": 4, "Manager": "Alejandro Castillo Fadl", "Concepto": "Penultimo de la semana (Monsters of the Midway)", "Monto": -150},
+  {"Semana": 4, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250},
+  {"Semana": 5, "Manager": "Por definir - La mazaneta", "Concepto": "Mayor puntaje de la semana (La mazaneta)", "Monto": 400},
+  {"Semana": 5, "Manager": "Alejandro Castillo Fadl", "Concepto": "Penultimo de la semana (Monsters of the Midway)", "Monto": -150},
+  {"Semana": 5, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250},
+  {"Semana": 5, "Manager": "Por definir - Broncos Polacos", "Concepto": "Multa por no llegar al evento (Broncos Polacos)", "Monto": -500},
+  {"Semana": 6, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Mayor puntaje de la semana (Ayahuascas boys)", "Monto": 400},
+  {"Semana": 6, "Manager": "Por definir - Broncos Polacos", "Concepto": "Penultimo de la semana (Broncos Polacos)", "Monto": -150},
+  {"Semana": 6, "Manager": "Por definir - Morett", "Concepto": "Ultimo de la semana (Morett)", "Monto": -250},
+  {"Semana": 7, "Manager": "Agustín Farias", "Concepto": "Mayor puntaje de la semana (AGUS)", "Monto": 400},
+  {"Semana": 7, "Manager": "Por definir - La mazaneta", "Concepto": "Penultimo de la semana (La mazaneta)", "Monto": -150},
+  {"Semana": 7, "Manager": "Por definir - Broncos Polacos", "Concepto": "Ultimo de la semana (Broncos Polacos)", "Monto": -250},
+  {"Semana": 8, "Manager": "Carlos Mateos Landeros", "Concepto": "Mayor puntaje de la semana (Niner Gang)", "Monto": 400},
+  {"Semana": 8, "Manager": "Por definir - Seba jueves", "Concepto": "Penultimo de la semana (Seba jueves)", "Monto": -150},
+  {"Semana": 8, "Manager": "Alejandro Castillo Fadl", "Concepto": "Ultimo de la semana (Monsters of the Midway)", "Monto": -250},
+  {"Semana": 9, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400},
+  {"Semana": 9, "Manager": "Alejandro Castillo Fadl", "Concepto": "Penultimo de la semana (Monsters of the Midway)", "Monto": -150},
+  {"Semana": 9, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250},
+  {"Semana": 10, "Manager": "Agustín Farias", "Concepto": "Mayor puntaje de la semana (AGUS)", "Monto": 400},
+  {"Semana": 10, "Manager": "Por definir - Morett", "Concepto": "Penultimo de la semana (Morett)", "Monto": -150},
+  {"Semana": 10, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250},
+  {"Semana": 11, "Manager": "Por definir - Kekas 25", "Concepto": "Mayor puntaje de la semana (Kekas 25)", "Monto": 400},
+  {"Semana": 11, "Manager": "Por definir - Morett", "Concepto": "Penultimo de la semana (Morett)", "Monto": -150},
+  {"Semana": 11, "Manager": "Agustín Farias", "Concepto": "Ultimo de la semana (AGUS)", "Monto": -250},
+  {"Semana": 12, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400},
+  {"Semana": 12, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Penultimo de la semana (Ayahuascas boys)", "Monto": -150},
+  {"Semana": 12, "Manager": "Por definir - La mazaneta", "Concepto": "Ultimo de la semana (La mazaneta)", "Monto": -250},
+  {"Semana": 13, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400},
+  {"Semana": 13, "Manager": "Carlos Mateos Landeros", "Concepto": "Penultimo de la semana (Niner Gang)", "Monto": -150},
+  {"Semana": 13, "Manager": "Por definir - Seba jueves", "Concepto": "Ultimo de la semana (Seba jueves)", "Monto": -250},
+  {"Semana": 14, "Manager": "Por definir - Mighty Eagles", "Concepto": "Mayor puntaje de la semana (Mighty Eagles)", "Monto": 400},
+  {"Semana": 14, "Manager": "Por definir - La mazaneta", "Concepto": "Penultimo de la semana (La mazaneta)", "Monto": -150},
+  {"Semana": 14, "Manager": "Por definir - Ayahuascas boys", "Concepto": "Ultimo de la semana (Ayahuascas boys)", "Monto": -250},
+  {"Semana": 14, "Manager": "Carlos Mateos Landeros", "Concepto": "Premio mejor récord de la temporada regular (Niner Gang, 11-3)", "Monto": 10000}
 ];
 const DEMO_ESPN   = [
   {
@@ -1208,7 +1220,8 @@ const DEMO_TNF    = [
 
 <nav class="nav"><div class="nav-in" role="tablist">
   <button role="tab" data-tab="tabla"  aria-selected="true"  aria-controls="tabla">Posiciones</button>
-  <button role="tab" data-tab="noticias" aria-selected="false" aria-controls="noticias">Noticias</button>
+  <button role="tab" data-tab="noticias" aria-selected="false" aria-controls="noticias">Surresumen</button>
+  <button role="tab" data-tab="playoffs" aria-selected="false" aria-controls="playoffs">Playoffs</button>
   <button role="tab" data-tab="draft"  aria-selected="false" aria-controls="draft">Draft</button>
   <button role="tab" data-tab="semana" aria-selected="false" aria-controls="semana">Semana</button>
   <button role="tab" data-tab="saldos" aria-selected="false" aria-controls="saldos">Saldos</button>
@@ -1226,17 +1239,28 @@ const DEMO_TNF    = [
   </section>
 
   <section id="noticias" role="tabpanel" hidden>
-    <div class="sec-cab"><h2>Noticias</h2><span class="sub">cierre de temporada regular</span></div>
-    <p class="sec-nota">Lo que hay que saber en el cierre de la temporada regular. Datos al cierre de la Semana 13; la Semana 14 se carga cuando termine.</p>
+    <div class="sec-cab"><h2>SURRE SURRE SURRESUMEN DEPORTIVO</h2><span class="sub">notas chuscas de la jornada</span></div>
+    <p class="sec-nota">Lo que pasó y lo que viene, contado sin piedad. Datos al cierre de la Semana 15.</p>
     <div class="noticias">
-      <article class="noti"><div class="etq">Calendario</div><h3>Queda 1 semana de temporada regular</h3><p>La temporada regular tiene 14 semanas. La Semana 13 ya terminó; falta solo la <b>Semana 14</b>: del jueves 10 al lunes 14 de diciembre, la última de temporada regular.</p><p class="muted">Fechas según el calendario de la NFL. Los playoffs empiezan después, en la Semana 15.</p></article>
-      <article class="noti"><div class="etq">Trades</div><h3>Fecha límite de trades: ya pasó</h3><p>El límite fue el miércoles 2 de diciembre a las 11:00 AM. Desde entonces ESPN no acepta intercambios entre equipos; siguen los waivers y las altas y bajas de jugadores libres.</p><p>Esta liga tenía revisión de trades de 2 días y 4 votos para vetar.</p></article>
-      <article class="noti"><div class="etq">Playoffs</div><h3>Clasifican 6 de 10 equipos</h3><ul><li>Playoffs en las semanas 15, 16 y 17: ronda 1, ronda 2 y la final, una semana cada una.</li><li>Sin ventaja de local y sin resiembra del bracket.</li><li>Con 6 equipos, normalmente los 2 mejores sembrados descansan la ronda 1.</li><li>Los equipos que no clasifican juegan la escalera de consolación.</li></ul></article>
-      <article class="noti"><div class="etq">Probabilidades</div><h3>Posibilidades de llegar a playoffs</h3><p>Probabilidad de quedar entre los 6 primeros al cerrar la Semana 14. Es una estimación: simulé la semana que falta 200,000 veces con el nivel de puntos reciente de cada equipo y los desempates de la liga.</p><div class="prob"><span class="nom">1. Niner Gang</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">10-3 · 1.º sembrado asegurado</span></div><div class="prob"><span class="nom">2. Broncos Polacos</span><span class="pct">Clasificado</span><span class="bar"><i style="width:100.0%"></i></span><span class="det">8-5 · descanso en ronda 1: 66%</span></div><div class="prob"><span class="nom">3. AGUS</span><span class="pct">99.9%</span><span class="bar"><i style="width:99.9%"></i></span><span class="det">7-6 · descanso en ronda 1: 34%</span></div><div class="prob"><span class="nom">4. La mazaneta</span><span class="pct">96%</span><span class="bar"><i style="width:95.8%"></i></span><span class="det">7-6 · juega vs Seba jueves</span></div><div class="prob"><span class="nom">5. Monsters of the Midway</span><span class="pct">61%</span><span class="bar"><i style="width:61.2%"></i></span><span class="det">7-6 · juega vs AGUS</span></div><div class="prob"><span class="nom">6. Mighty Eagles</span><span class="pct">64%</span><span class="bar"><i style="width:64.3%"></i></span><span class="det">6-7 · juega vs Ayahuascas boys</span></div><div class="prob"><span class="nom">7. Kekas 25</span><span class="pct">71%</span><span class="bar"><i style="width:71.2%"></i></span><span class="det">6-7 · juega vs Morett</span></div><div class="prob"><span class="nom">8. Morett</span><span class="pct">8%</span><span class="bar"><i style="width:7.6%"></i></span><span class="det">6-7 · juega vs Kekas 25</span></div><div class="prob"><span class="nom">9. Ayahuascas boys</span><span class="pct fuera">Eliminado</span><span class="bar"><i style="width:0.0%"></i></span><span class="det">4-9</span></div><div class="prob"><span class="nom">10. Seba jueves</span><span class="pct fuera">Eliminado</span><span class="bar"><i style="width:0.0%"></i></span><span class="det">4-9</span></div><p class="muted">Los porcentajes de 100% y 0% son matemáticos; los demás son estimaciones, no una garantía.</p></article>
-      <article class="noti"><div class="etq">Semana 14</div><h3>Los partidos que definen los playoffs</h3><ul><li><b>Kekas 25 vs Morett:</b> duelo directo entre dos equipos de 6-7 que pelean por entrar.</li><li><b>Monsters of the Midway vs AGUS</b> y <b>La mazaneta vs Seba jueves</b>.</li><li><b>Mighty Eagles vs Ayahuascas boys</b> y <b>Broncos Polacos vs Niner Gang</b>.</li></ul><p class="muted">Desempate de siembra: puntos a favor. Niner Gang ya tiene el 1.º sembrado y Broncos Polacos y AGUS pelean por el segundo lugar y el descanso de la ronda 1.</p></article>
-      <article class="noti"><div class="etq">TNF</div><h3>Falta 1 jueves de anfitrión</h3><ul><li><b>Semana 13 (3 de dic):</b> organizó Seba jueves.</li><li><b>Semana 14 (jueves 10 de dic):</b> organiza Monsters of the Midway; es el último TNF de temporada regular.</li></ul><p>Queda 1 jueves de castigos y premios semanales (+$400 / −$150 / −$250).</p></article>
-      <article class="noti"><div class="etq">Asistencias</div><h3>Mínimo 7 al año: según la última lista, solo Broncos Polacos está en 6</h3><p>Con la última lista cargada (hasta Thanksgiving), todos los demás equipos ya llegaron a 7 de 7. Broncos Polacos lleva 6 y le queda el jueves de la Semana 14. La asistencia de la Semana 13 está pendiente de capturar.</p></article>
-      <article class="noti"><div class="etq">Premios</div><h3>Qué se define al cerrar la temporada regular</h3><ul><li><b>Liga – mejor récord:</b> $10,000. Niner Gang (10-3) ya lo tiene asegurado: nadie lo puede alcanzar.</li><li>Campeón Super Bowl $25,000, subcampeón $10,000 y 3.er lugar $5,000 salen de los playoffs.</li></ul></article>
+      <article class="noti urgente"><div class="etq">Mención honorífica</div><h3>Lorenzo Bailón (Ayahuascas boys): la perra de la temporada</h3><p>Cerró la temporada regular en último lugar con 4-10 y se lleva con todo mérito el castigo que votó la liga: será el <b>anfitrión del Super Bowl para todos los miembros y sus familiares</b> y <b>usará un tutu durante todo el evento</b>, pagado con el saldo de las multas. Se va a ver precioso.</p><p>Eso sí, Ayahuascas boys ganó 146.16 la semana pasada en consolación. Un último lugar con orgullo.</p></article>
+      <article class="noti urgente"><div class="etq">Última hora</div><h3>Mighty Eagles y Broncos Polacos se subieron al tren</h3><p>Mighty Eagles (7-7) pasó por encima de Kekas 25 con 133.90 y Broncos Polacos le sacó 156.18 a La mazaneta. Los de 7-7 y 8-6 se comieron a los suyos; del 5.º y 6.º sembrado no quedó ni la silla.</p></article>
+      <article class="noti urgente"><div class="etq">Semifinales</div><h3>Semana 16: ya empezó lo bueno</h3><div class="po"><div class="po-eq pend"><span>(1) Niner Gang</span><b>—</b></div><div class="po-eq pend"><span>(4) Mighty Eagles</span><b>—</b></div></div><div class="po"><div class="po-eq pend"><span>(2) AGUS</span><b>—</b></div><div class="po-eq pend"><span>(3) Broncos Polacos</span><b>—</b></div></div><p>Niner Gang y AGUS se echaron la ronda 1 de vacaciones con bye y todo. Ahora a ver si no se oxidaron. Mighty Eagles viene lanzado, y AGUS vs Broncos Polacos es choque de trenes.</p></article>
+      <article class="noti"><div class="etq">Se la pelaron</div><h3>Hoy lloran los perdedores</h3><p><b>Kekas 25</b> (122.94) y <b>La mazaneta</b> (136.84): 7-7 los dos, y los dos de regreso al sillón en ronda 1. Les toca consolarse entre ellos en la semana 16.</p><p><b>Morett</b> (105.96): perdió la consolación contra Monsters of the Midway.</p><p><b>Seba jueves</b> (83.96): el peor marcador de la jornada, y encima contra Ayahuascas boys. Hasta el último lugar le ganó.</p></article>
+      <article class="noti"><div class="etq">Consolación</div><h3>La final de los que no son finalistas</h3><p>Semana 16: Kekas 25 vs La mazaneta, Monsters of the Midway vs Ayahuascas boys (el que gane se lleva el orgullo; el que pierda, quizá el tutu) y Morett vs Seba jueves.</p></article>
+      <article class="noti"><div class="etq">Estatus</div><h3>Dónde está cada equipo</h3><div class="prob"><span class="nom">1. Niner Gang</span><span class="pct">Semifinal</span><span class="det">11-3 · descansó la ronda 1 · Semana 16 vs Mighty Eagles</span></div><div class="prob"><span class="nom">2. AGUS</span><span class="pct">Semifinal</span><span class="det">8-6 · descansó la ronda 1 · Semana 16 vs Broncos Polacos</span></div><div class="prob"><span class="nom">3. Broncos Polacos</span><span class="pct">Semifinal</span><span class="det">8-6 · ganó 156.18 a 136.84 a La mazaneta · Semana 16 vs AGUS</span></div><div class="prob"><span class="nom">4. Mighty Eagles</span><span class="pct">Semifinal</span><span class="det">7-7 · ganó 133.90 a 122.94 a Kekas 25 · Semana 16 vs Niner Gang</span></div><div class="prob"><span class="nom">5. Kekas 25</span><span class="pct fuera">Perdió ronda 1</span><span class="det">7-7 · cayó 122.94 a 133.90 vs Mighty Eagles · Semana 16 vs La mazaneta (consolación)</span></div><div class="prob"><span class="nom">6. La mazaneta</span><span class="pct fuera">Perdió ronda 1</span><span class="det">7-7 · cayó 136.84 a 156.18 vs Broncos Polacos · Semana 16 vs Kekas 25 (consolación)</span></div><div class="prob"><span class="nom">7. Monsters of the Midway</span><span class="pct">Consolación</span><span class="det">7-7 · ganó 117.14 a 105.96 a Morett · Semana 16 vs Ayahuascas boys</span></div><div class="prob"><span class="nom">8. Morett</span><span class="pct fuera">Perdió consolación</span><span class="det">6-8 · cayó 105.96 a 117.14 vs Monsters · Semana 16 vs Seba jueves</span></div><div class="prob"><span class="nom">9. Seba jueves</span><span class="pct fuera">Perdió consolación</span><span class="det">5-9 · cayó 83.96 a 146.16 vs Ayahuascas boys · Semana 16 vs Morett</span></div><div class="prob"><span class="nom">10. Ayahuascas boys</span><span class="pct">Consolación</span><span class="det">4-10 · ganó 146.16 a 83.96 a Seba jueves · Semana 16 vs Monsters</span></div><p class="muted">Posición según la siembra final de la temporada regular.</p></article>
+      <article class="noti"><div class="etq">Premios y castigos</div><h3>Cerró la temporada regular</h3><p>Los premios y castigos semanales terminaron con la Semana 14: Mighty Eagles se llevó los $400, La mazaneta el −$150 y Ayahuascas boys el −$250 (¡qué casualidad!, el mismo que va a bailar de tutu).</p><p><b>Niner Gang</b> se llevó los <b>$10,000</b> del mejor récord (11-3), ya en Saldos. Campeón $25,000, subcampeón $10,000 y 3.er lugar $5,000 salen de los playoffs.</p></article>
+      <article class="noti"><div class="etq">Asistencias</div><h3>Cerradas: todos cumplieron</h3><p>Todos cumplieron con las 7 asistencias. Ni un solo ausente en la lista: la liga más puntual de México.</p></article>
+    </div>
+  </section>
+
+  <section id="playoffs" role="tabpanel" hidden>
+    <div class="sec-cab"><h2>Playoffs</h2><span class="sub">semanas 15, 16 y 17</span></div>
+    <p class="sec-nota">Clasifican 6 de 10. Los 2 primeros sembrados descansan la ronda 1. Ganador resaltado en dorado; el número entre paréntesis es la siembra.</p>
+    <div class="noticias">
+      <article class="noti"><div class="etq">Semana 15 · jugada</div><h3>Ronda 1 de playoffs</h3><div class="po"><div class="po-eq win"><span>(3) Broncos Polacos</span><b>156.18</b></div><div class="po-eq"><span>(6) La mazaneta</span><b>136.84</b></div></div><div class="po"><div class="po-eq win"><span>(4) Mighty Eagles</span><b>133.90</b></div><div class="po-eq"><span>(5) Kekas 25</span><b>122.94</b></div></div><p class="muted">Descansaron: (1) Niner Gang y (2) AGUS.</p></article>
+      <article class="noti urgente"><div class="etq">Semana 16 · 24 al 28 de diciembre</div><h3>Semifinales</h3><div class="po"><div class="po-eq pend"><span>(1) Niner Gang</span><b>—</b></div><div class="po-eq pend"><span>(4) Mighty Eagles</span><b>—</b></div></div><div class="po"><div class="po-eq pend"><span>(2) AGUS</span><b>—</b></div><div class="po-eq pend"><span>(3) Broncos Polacos</span><b>—</b></div></div><p class="muted">Sin resiembra: el bracket quedó fijo desde la siembra. Fechas según el calendario de la NFL.</p></article>
+      <article class="noti"><div class="etq">Semana 17 · 31 de diciembre al 4 de enero</div><h3>Final y partido por el 3.er lugar</h3><p>Por definir: los ganadores de las semifinales juegan la final y los perdedores el partido por el 3.er lugar.</p></article>
+      <article class="noti"><div class="etq">Consolación</div><h3>Los que no pelean por el campeonato</h3><p class="muted">Semana 15 (jugada)</p><div class="po"><div class="po-eq win"><span>Monsters of the Midway</span><b>117.14</b></div><div class="po-eq"><span>Morett</span><b>105.96</b></div></div><div class="po"><div class="po-eq"><span>Seba jueves</span><b>83.96</b></div><div class="po-eq win"><span>Ayahuascas boys</span><b>146.16</b></div></div><p class="muted">Semana 16</p><div class="po"><div class="po-eq pend"><span>Kekas 25</span><b>—</b></div><div class="po-eq pend"><span>La mazaneta</span><b>—</b></div></div><div class="po"><div class="po-eq pend"><span>Monsters of the Midway</span><b>—</b></div><div class="po-eq pend"><span>Ayahuascas boys</span><b>—</b></div></div><div class="po"><div class="po-eq pend"><span>Morett</span><b>—</b></div><div class="po-eq pend"><span>Seba jueves</span><b>—</b></div></div></article>
     </div>
   </section>
 
@@ -1278,7 +1302,7 @@ const DEMO_TNF    = [
 
   <section id="asist" role="tabpanel" hidden>
     <div class="sec-cab"><h2>Asistencias</h2><span class="sub">mínimo 7 en el año</span></div>
-    <p class="sec-nota">No cumplir con al menos 7 asistencias quita la posibilidad de seguir en la liga por al menos un año. Thanksgiving cuenta como 3 asistencias (una por juego) y el viaje anual cuenta 2.</p>
+    <p class="sec-nota">No cumplir con al menos 7 asistencias quita la posibilidad de seguir en la liga por al menos un año. Thanksgiving cuenta como 3 asistencias (una por juego) y el viaje anual cuenta 2. <b>Asistencias cerradas:</b> todos los equipos cumplieron el mínimo y ya no se lleva seguimiento.</p>
     <div id="asist-cont"></div>
   </section>
 
@@ -1340,6 +1364,7 @@ function renderSemanaPartidos(){
   const cont = document.getElementById('proximos-lista');
   if (!cont) return;
   cont.innerHTML = filas.map(p => `<div class="marcador">
+      ${p.Fase ? `<div class="fase">${esc(p.Fase)}</div>` : ''}
       <div class="mrow"><span class="eq">${esc(p.Local)}</span><span class="pts">${hay(p.PtsLocal) ? esc(p.PtsLocal) : '—'}</span></div>
       <div class="mrow"><span class="eq">${esc(p.Visita)}</span><span class="pts">${hay(p.PtsVisita) ? esc(p.PtsVisita) : '—'}</span></div>
     </div>`).join('');
